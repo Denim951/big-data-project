@@ -2,16 +2,16 @@
 
 ## Project Overview
 
-This project demonstrates fundamental and advanced data processing techniques using Python, along with clustering and spectral graph partitioning methods.
+This project explores data analysis and fundamental big data algorithms using Python. It demonstrates techniques for data manipulation, visualization, frequent itemset mining, clustering, and collaborative filtering.
 
-The project explores data manipulation, analysis, visualization, large-scale data processing, and graph-based algorithms.
+The project uses multiple datasets to investigate different data mining tasks, including Spotify audio features and MovieLens user ratings.
 
 ## Project Objectives
 
-1. Demonstrate basic Python data manipulation, analysis, and visualization.
-2. Demonstrate advanced Python data processing, including out-of-memory processing and fast data processing.
-3. Implement clustering techniques (Chapter 7).
-4. Implement spectral graph partitioning (Chapter 10).
+1. **Basic Python Analysis:** Demonstrate data loading, cleaning, manipulation, statistical analysis, and visualization using Python.
+2. **Frequent Itemset Mining (Chapter 6):** Implement a k-pass Apriori algorithm to discover frequent itemsets and association rules, experimenting with different support and confidence thresholds.
+3. **Clustering (Chapter 7):** Apply and compare clustering techniques to identify patterns and groupings in the data.
+4. **Collaborative Filtering (Chapter 9):** Implement user-based collaborative filtering using Pearson correlation to calculate similarities, predict ratings, and generate recommendations.
 
 ## Technologies
 
@@ -21,27 +21,26 @@ The project explores data manipulation, analysis, visualization, large-scale dat
 - NumPy
 - Matplotlib
 - Seaborn
-- Scikit-learn
-- Polars
-- Dask
 - PyArrow
+- CSV and Parquet data formats
 
 ## Project Structure
 
 - `data/`: Dataset storage
-- `notebooks/`: Jupyter notebooks containing analysis and implementations
+- `notebooks/`: Analysis notebooks and algorithm implementations
 - `src/`: Reusable Python source code
-- `results/`: Figures and benchmark results
+- `figures/`: Generated visualizations
+- `results/`: Experiment outputs and results
 - `report/`: Final project report
 
-## Notebooks
+## Project Components
 
-| Notebook | Description |
+| File | Description |
 |---|---|
-| `01_basic_python.ipynb` | Basic data manipulation, analysis, and visualization |
-| `02_advanced_python.ipynb` | Out-of-memory processing and fast data processing |
-| `03_clustering.ipynb` | Clustering techniques (Chapter 7) |
-| `04_frequent_itemsets.ipynb` | Finding frequent itemsets using a k-pass A Priori algorithm (Chapter 6) |
+| `notebooks/01_basic_python.ipynb` | Basic data manipulation, analysis, and visualization |
+| `notebooks/03_clustering.ipynb` | Clustering techniques and comparisons (Chapter 7) |
+| `notebooks/04_frequent_itemsets.py` | Custom k-pass Apriori implementation and association rule mining (Chapter 6) |
+| `notebooks/05_collaborative_filtering.py` | User-based collaborative filtering using Pearson correlation (Chapter 9) |
 
 ## Setup Instructions
 
@@ -73,9 +72,17 @@ code .
 
 In VS Code, select `.venv` as your Python interpreter and notebook kernel.
 
-## Dataset
+## Datasets
 
-Dataset details, source, and download instructions will be documented here once finalized.
+The project uses different datasets for different analyses.
+
+- **Basic Python Analysis:** Uses the Spotify dataset stored at `data/raw/dataset.csv`.
+- **Frequent Itemset Mining:** Uses a large Spotify audio-features dataset in Parquet format. The dataset is approximately 4.1 GB and is not stored in the Git repository.
+- **Collaborative Filtering:** Uses the MovieLens ratings and movie metadata files (`ratings.csv` and `movies.csv`). These files are not currently stored in the repository.
+
+Dataset sources, download instructions, and required file locations will be documented here.
+
+Large datasets are kept outside Git to avoid unnecessarily increasing repository size. Users must obtain the required datasets and place them in the expected locations before running the corresponding experiments.
 
 ## Team Members
 
@@ -85,7 +92,7 @@ Dataset details, source, and download instructions will be documented here once 
 
 ## Collaboration
 
-- Each team member should work on their assigned notebook or source files.
+- Each team member should coordinate work on their assigned components.
 - Commit and push changes to GitHub regularly.
 - Pull the latest changes before starting new work.
 - Avoid modifying another team member's files without coordinating first.
