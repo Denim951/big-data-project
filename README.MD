@@ -78,11 +78,34 @@ The project uses different datasets for different analyses.
 
 - **Basic Python Analysis:** Uses the Spotify dataset stored at `data/raw/dataset.csv`.
 - **Frequent Itemset Mining:** Uses a large Spotify audio-features dataset in Parquet format. The dataset is approximately 4.1 GB and is not stored in the Git repository.
-- **Collaborative Filtering:** Uses the MovieLens ratings and movie metadata files (`ratings.csv` and `movies.csv`). These files are not currently stored in the repository.
-
-Dataset sources, download instructions, and required file locations will be documented here.
+- **Collaborative Filtering:** Uses the MovieLens ratings and movie metadata files (`ratings.csv` and `movies.csv`). These files are currently stored in the repository under data/raw.
 
 Large datasets are kept outside Git to avoid unnecessarily increasing repository size. Users must obtain the required datasets and place them in the expected locations before running the corresponding experiments.
+
+### Large Spotify Dataset (Frequent Itemset Mining)
+
+The frequent itemset mining experiment uses a large Spotify audio-feature dataset stored in Parquet format.
+
+- **Source:** [Spotify Huge Track Analysis Dataset – Hugging Face](https://huggingface.co/datasets/GildasLeDrogoff/spotify-huge-track-analysis-dataset)
+- **File:** `spotify-huge-audio-features.parquet`
+- **Size:** Approximately 4.3 GB
+- **Rows:** 56,277,664
+- **Columns:** 27
+
+The dataset is excluded from Git because of its size. Download it from the Hugging Face dataset page and place it in:
+
+```text
+data/raw/spotify-huge-audio-features.parquet
+```
+
+Alternatively, from the repository's root directory, download it using:
+
+```bash
+curl -L -o data/raw/spotify-huge-audio-features.parquet \
+"https://huggingface.co/datasets/GildasLeDrogoff/spotify-huge-track-analysis-dataset/resolve/main/spotify-huge-audio-features.parquet"
+```
+
+The dataset is licensed under CC BY-NC 4.0. See the dataset page for its terms and attribution requirements.
 
 ## Team Members
 
