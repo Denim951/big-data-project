@@ -20,4 +20,4 @@ Thumbs.db
 .idea/
 
 # Raw data (too large for GitHub, download separately)
-data/raw/
+data/raw/spotify-huge-audio-features.parquet
