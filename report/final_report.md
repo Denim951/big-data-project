@@ -255,9 +255,9 @@ The frequent itemset mining experiment successfully applied a custom weighted Ap
 
 The experimental results demonstrated how minimum support and confidence thresholds affect the number of frequent itemsets and association rules. Strong associations were identified between high acousticness, low loudness, and low energy. The popularity analysis also found that combinations involving high danceability and high loudness had a higher popularity rate than the overall baseline.
 
-Overall, this experiment demonstrates how frequent itemset mining can uncover relationships among multiple audio characteristics and provide insights into patterns associated with track popularity.
-
 These results have several limitations. Each audio feature was simplified into high and low categories, so differences within the middle range were not captured. Popularity reflects a single snapshot in time, and duplicate track identifiers were removed only within each row group, so a small number of repeated tracks may remain. Finally, association rules describe patterns that occur together in the data; they do not show that any audio characteristic causes a track to become popular.
+
+Overall, this experiment demonstrates how frequent itemset mining can uncover relationships among multiple audio characteristics and provide insights into patterns associated with track popularity.
 
 ## 6. Collaborative Filtering (Chapter 9)
 
