@@ -177,9 +177,24 @@ Confidence(A \rightarrow B) =
 
 The implementation also calculates interest by subtracting the overall support of the consequent from the rule's confidence. This provides an indication of how much more frequently the consequent occurs when the antecedent is present compared with its overall frequency.
 
-### 4.4 Experimental Evaluation
+### 4.4 Validation
 
-The algorithm was evaluated using three minimum support thresholds: 10%, 5%, and 3%. For each threshold, the number of frequent itemsets and association rules was examined at confidence levels of 90%, 70%, and 50%.
+Before running the algorithm on the full dataset, the implementation was validated on a small sample that can be checked by hand. Ten baskets were selected at even intervals from the list of distinct trait combinations, and each was counted once. Together, these ten baskets contain 21 distinct items, which meets the requirement of at least 10 baskets and 15 items.
+
+The algorithm was run on this sample with a minimum support of 3 baskets and a minimum confidence of 70%:
+
+| Pass | Candidates checked | Frequent itemsets kept |
+|---|---:|---:|
+| 1 | – | 17 single traits |
+| 2 | 136 | 21 |
+| 3 | 7 | 4 |
+| 4 | 0 | 0 |
+
+The pass counts show the expected Apriori behavior. In pass 2, the algorithm checked every pair of the 17 frequent traits (17 × 16 / 2 = 136). Pruning reduced pass 3 to only 7 candidates, and the algorithm stopped once no larger candidates remained. The generated rules are small enough to be checked by counting the ten baskets directly. After this validation, the implementation was applied to the full dataset.
+
+### 4.5 Experimental Evaluation
+
+Following the validation, the algorithm was evaluated using three minimum support thresholds: 10%, 5%, and 3%. For each threshold, the number of frequent itemsets and association rules was examined at confidence levels of 90%, 70%, and 50%.
 
 The results are summarized below.
 
@@ -195,7 +210,7 @@ Similarly, lowering the confidence requirement increases the number of generated
 
 These results illustrate the trade-off between stricter thresholds, which produce fewer and more selective patterns, and lower thresholds, which reveal a larger number of possible associations.
 
-### 4.5 Strongest Association Rules
+### 4.6 Strongest Association Rules
 
 Using a 5% minimum support threshold and a minimum confidence of 70%, the implementation identified several strong relationships between audio characteristics.
 
@@ -213,7 +228,7 @@ The strongest rules consistently associate high acousticness and low loudness wi
 
 These findings suggest that combinations of audio features can reveal meaningful patterns that may not be as apparent when examining individual features separately.
 
-### 4.6 Associations with Track Popularity
+### 4.7 Associations with Track Popularity
 
 A separate experiment examined association rules with popularity as the consequent. For this analysis, the minimum support threshold was reduced to 1% to identify less frequent combinations associated with popular tracks.
 
@@ -234,13 +249,15 @@ The results show that combinations involving high danceability and high loudness
 
 However, these associations do not establish that particular audio characteristics cause a track to become popular. They indicate patterns within the dataset and suggest that popularity is associated with combinations of musical characteristics rather than a single feature.
 
-### 4.7 Summary of Findings
+### 4.8 Summary of Findings
 
-The frequent itemset mining experiment successfully applied a custom weighted Apriori implementation to more than 39 million processed Spotify records. By grouping identical trait combinations into weighted baskets, the implementation reduced the number of transactions examined while retaining their frequency information.
+The frequent itemset mining experiment successfully applied a custom weighted Apriori implementation to more than 39 million processed Spotify records. The implementation was first validated on 10 baskets with 21 items before being applied to the full dataset. By grouping identical trait combinations into weighted baskets, the implementation reduced the number of transactions examined while retaining their frequency information.
 
 The experimental results demonstrated how minimum support and confidence thresholds affect the number of frequent itemsets and association rules. Strong associations were identified between high acousticness, low loudness, and low energy. The popularity analysis also found that combinations involving high danceability and high loudness had a higher popularity rate than the overall baseline.
 
 Overall, this experiment demonstrates how frequent itemset mining can uncover relationships among multiple audio characteristics and provide insights into patterns associated with track popularity.
+
+These results have several limitations. Each audio feature was simplified into high and low categories, so differences within the middle range were not captured. Popularity reflects a single snapshot in time, and duplicate track identifiers were removed only within each row group, so a small number of repeated tracks may remain. Finally, association rules describe patterns that occur together in the data; they do not show that any audio characteristic causes a track to become popular.
 
 ## 6. Collaborative Filtering (Chapter 9)
 
