@@ -259,6 +259,188 @@ These results have several limitations. Each audio feature was simplified into h
 
 Overall, this experiment demonstrates how frequent itemset mining can uncover relationships among multiple audio characteristics and provide insights into patterns associated with track popularity.
 
+## 5. Clustering (Chapter 7)
+
+The third component of the project applies clustering techniques to identify groups of tracks with similar audio characteristics within the Spotify dataset. The objective is to discover meaningful patterns in the data without relying on predefined genre labels and to examine the effectiveness and computational performance of different clustering algorithms.
+
+The experiment compares three clustering methods: K-means, agglomerative hierarchical clustering (AHC), and CURE (Clustering Using REpresentatives). Each method uses a different approach to grouping data points. The implementation evaluates these methods based on clustering quality, cluster distribution, computational efficiency, and their suitability for large-scale data analysis.
+
+### 5.1 Dataset and Preprocessing
+
+The clustering experiment uses the large Spotify audio-feature dataset stored in Parquet format. The original dataset contains 56,277,664 records and 27 columns, organized into 57 row groups.
+
+Since multiple records may correspond to the same track, DuckDB is used to group records by track identifier and aggregate their numerical audio characteristics. This process produces 39,283,820 unique tracks, removing approximately 30.2% of repeated records.
+
+Ten numerical audio features are selected for the clustering experiment:
+
+- Duration
+- Tempo
+- Danceability
+- Energy
+- Loudness
+- Speechiness
+- Acousticness
+- Instrumentalness
+- Liveness
+- Valence
+
+These features describe different aspects of a track's audio characteristics and provide a numerical representation suitable for distance-based clustering.
+
+Before applying the clustering algorithms, duration is transformed using a logarithmic transformation to reduce the influence of extremely long recordings. The numerical features are then standardized using a scaler fitted on a sample of 100,000 unique tracks.
+
+Standardization is necessary because the selected features have different measurement scales. For example, tempo is measured in beats per minute, loudness is measured in decibels, and several other audio features range between zero and one. Without standardization, features with larger numerical ranges could have a disproportionate influence on distance calculations.
+
+### 5.2 Clustering Algorithm Implementation
+
+The experiment implements three clustering algorithms using Python. K-means and agglomerative hierarchical clustering are implemented using the scikit-learn library, while CURE is implemented using the PyClustering library.
+
+**1. K-means clustering**
+
+K-means partitions data points into a predefined number of clusters by assigning each point to its nearest cluster centroid. The algorithm repeatedly updates the cluster assignments and centroids to minimize the sum of squared distances between data points and their corresponding centroids.
+
+The implementation uses K-means++ initialization and multiple initialization runs to reduce the influence of unfavorable initial centroid selections.
+
+**2. Agglomerative hierarchical clustering**
+
+Agglomerative hierarchical clustering begins by treating each data point as an individual cluster. The algorithm progressively merges clusters until the desired number of clusters is obtained.
+
+The implementation uses Ward linkage, which selects cluster merges that minimize the increase in within-cluster variance. A dendrogram is also generated to visualize the hierarchical relationships between groups of tracks.
+
+**3. CURE clustering**
+
+Unlike K-means, which represents each cluster using a single centroid, CURE uses multiple representative points to describe the distribution of a cluster.
+
+These representative points are moved toward the cluster center using a compression parameter. This approach is designed to accommodate clusters with different shapes and reduce the influence of extreme observations.
+
+The experiment evaluates different numbers of representative points and compression values to examine how these parameters affect clustering results.
+
+### 5.3 Selection of the Number of Clusters
+
+Before comparing the three clustering algorithms, an experiment is performed to determine an appropriate number of clusters.
+
+K-means is applied to a sample of 10,000 standardized tracks using values of k ranging from 2 to 15. Two evaluation methods are used:
+
+- **Elbow method:** Examines the reduction in within-cluster squared distances as the number of clusters increases.
+- **Silhouette score:** Measures how closely each data point belongs to its assigned cluster compared with neighboring clusters.
+
+A higher silhouette score generally indicates greater cohesion within clusters and better separation between clusters.
+
+Selected results from the experiment are summarized below.
+
+| Number of clusters (k) | Silhouette score |
+|---|---:|
+| 2 | 0.2481 |
+| 3 | **0.2836** |
+| 4 | 0.1738 |
+| 5 | 0.1663 |
+| 6 | 0.1707 |
+
+The highest silhouette score is obtained when k equals three. Increasing the number of clusters beyond three results in lower silhouette scores, suggesting that additional clusters do not improve the separation of the data under the selected feature representation.
+
+Based on these results, three clusters are selected for the remaining experiments.
+
+### 5.4 Experimental Evaluation
+
+To provide a direct comparison between the three clustering methods, each algorithm is evaluated using the same sample of 1,000 tracks and the same standardized audio features.
+
+The experiment examines the silhouette score, Davies-Bouldin index, and the number of tracks assigned to each cluster. A lower Davies-Bouldin index generally indicates better separation relative to within-cluster dispersion.
+
+The results are summarized below.
+
+| Method | Silhouette score | Davies-Bouldin index | Cluster sizes |
+|---|---:|---:|---|
+| K-means | 0.275 | 1.391 | 713, 204, 83 |
+| Hierarchical clustering | 0.264 | 1.252 | 816, 114, 70 |
+| CURE | 0.325 | 0.715 | 997, 2, 1 |
+
+The results show that CURE achieves the highest silhouette score and the lowest Davies-Bouldin index. However, further examination of the cluster distribution reveals that 997 of the 1,000 tracks are assigned to a single cluster, while the remaining three tracks are distributed across two very small clusters.
+
+To investigate this behavior, nine combinations of representative-point counts and compression parameters are evaluated. Although some configurations improve the internal evaluation scores, all tested configurations produce highly imbalanced clusters.
+
+K-means and hierarchical clustering produce more distributed groups. K-means also requires less computational time than CURE under the tested implementations.
+
+These findings demonstrate that internal evaluation metrics should not be considered independently of cluster distribution and the objective of the analysis. Although CURE achieves stronger numerical scores, K-means produces more useful groups for identifying broad audio characteristics within the Spotify dataset.
+
+### 5.5 Scalability Evaluation
+
+Following the comparison of the three clustering algorithms, additional experiments are performed to examine the scalability of K-means.
+
+The implementation trains K-means on progressively larger samples, beginning with 100,000 tracks and increasing to five million tracks. Training time and silhouette scores are recorded to examine how computational performance and clustering quality change as the dataset increases in size.
+
+| Number of training tracks | Training time (seconds) | Silhouette score |
+|---|---:|---:|
+| 100,000 | 0.90 | 0.2768 |
+| 250,000 | 2.46 | 0.2809 |
+| 500,000 | 4.20 | 0.2796 |
+| 1,000,000 | 8.09 | 0.2770 |
+| 5,000,000 | 34.77 | 0.2775 |
+
+The results show that training time increases as the number of tracks increases. However, the silhouette score remains relatively stable at approximately 0.28 across the different sample sizes.
+
+The experiment also evaluates MiniBatch K-means as an alternative approach for reducing computational requirements. At 100,000 tracks, MiniBatch K-means is approximately 3.2 times faster than standard K-means while producing a similar silhouette score.
+
+However, at one million tracks, MiniBatch K-means produces a silhouette score of approximately 0.154, compared with 0.277 for standard K-means.
+
+Based on the observed results, standard K-means is selected for the final large-scale clustering experiment.
+
+### 5.6 Full-Dataset Clustering
+
+After evaluating clustering performance on progressively larger samples, the K-means model trained on five million tracks is applied to all 39,283,820 unique tracks.
+
+The implementation processes the dataset in batches of 250,000 tracks to reduce memory requirements and avoid loading the entire feature matrix into memory simultaneously.
+
+The resulting cluster assignments are stored in Parquet format. A final verification confirms that every unique track receives a cluster assignment, with no missing assignments or duplicate track identifiers in the resulting data.
+
+The cluster distribution is summarized below.
+
+| Audio group | Number of tracks | Percentage |
+|---|---:|---:|
+| Energetic audio | 26,217,661 | 66.74% |
+| Acoustic and instrumental audio | 9,513,647 | 24.22% |
+| Speech-dominant audio | 3,552,512 | 9.04% |
+| **Total** | **39,283,820** | **100.00%** |
+
+The full-dataset processing stage is completed in approximately three minutes, including data preparation and batch processing.
+
+The cluster proportions differ by less than 0.01 percentage points between the five-million-track training sample and the full dataset. This indicates that the overall cluster distribution remains relatively stable when the trained model is applied to a substantially larger collection of tracks.
+
+### 5.7 Interpretation of Clustering Results
+
+To understand the characteristics of the resulting clusters, average audio-feature values are calculated for each group.
+
+| Audio feature | Energetic | Acoustic / instrumental | Speech-dominant |
+|---|---:|---:|---:|
+| Tempo | 124.96 | 107.85 | 112.03 |
+| Danceability | 0.61 | 0.42 | 0.67 |
+| Energy | 0.68 | 0.23 | 0.33 |
+| Loudness | -7.64 | -17.96 | -16.54 |
+| Speechiness | 0.10 | 0.06 | 0.89 |
+| Acousticness | 0.23 | 0.79 | 0.50 |
+| Instrumentalness | 0.14 | 0.53 | 0.00 |
+| Valence | 0.55 | 0.26 | 0.46 |
+
+The resulting groups demonstrate several distinct audio patterns:
+
+- **Energetic audio:** The largest cluster contains tracks with relatively high energy, loudness, tempo, and valence. These characteristics suggest that the group contains more energetic and upbeat recordings.
+- **Acoustic and instrumental audio:** This cluster contains tracks with higher acousticness and instrumentalness, along with lower energy and loudness. These characteristics suggest quieter and more acoustic or instrumental recordings.
+- **Speech-dominant audio:** This cluster contains tracks with substantially higher speechiness and very low instrumentalness. These characteristics suggest the possible presence of spoken-word recordings, podcasts, and other speech-oriented content.
+
+The cluster interpretations are also consistent with several findings from the earlier components of the project. In particular, the relationship between high acousticness, low loudness, and low energy observed during frequent itemset mining is reflected in the characteristics of the acoustic cluster.
+
+However, the cluster labels represent interpretations of numerical audio characteristics rather than verified music genres or content categories.
+
+### 5.8 Summary of Findings
+
+The clustering experiment successfully evaluated three unsupervised learning algorithms using Spotify audio-feature data. The initial evaluation identified three clusters as an appropriate choice based on the silhouette score and the selected feature representation.
+
+The comparison between K-means, hierarchical clustering, and CURE demonstrated that higher internal evaluation scores do not necessarily produce more useful clustering results. Although CURE achieved the highest silhouette score, its highly imbalanced cluster distribution limited its usefulness for identifying broad groups of audio characteristics.
+
+The scalability experiments demonstrated that standard K-means maintained relatively consistent clustering quality as the training sample increased from 100,000 to five million tracks. The trained model was subsequently applied to approximately 39.3 million unique tracks, producing three interpretable audio groups with complete cluster assignment coverage.
+
+These results have several limitations. Silhouette scores near 0.28 indicate that the clusters are not completely separated and that some audio characteristics overlap between groups. The cluster interpretations were not validated using external genre labels, and the computational measurements were obtained from individual runs on a single machine. Furthermore, stable aggregate cluster proportions do not establish independent validation of individual track assignments.
+
+Overall, this experiment demonstrates how clustering techniques can identify meaningful patterns within large-scale audio datasets. The results suggest that K-means provides a practical combination of computational efficiency, scalability, and interpretability for the selected data and research objective.
+
 ## 6. Collaborative Filtering (Chapter 9)
 
 The fourth component of the project implements user-based collaborative filtering to generate movie recommendations from user rating data. The objective is to identify users with similar preferences, use their ratings to predict ratings for movies that a target user has not rated, and recommend movies based on predicted ratings.
