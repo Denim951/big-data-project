@@ -108,7 +108,7 @@ Average popularity, energy and danceability were compared across the 114 genres,
 | Energy | death-metal (0.931) | grindcore (0.924) | metalcore (0.914) |
 | Danceability | kids (0.779) | chicago-house (0.766) | reggaeton (0.759) |
 
-![Top 10 genres by popularity, energy and danceability](../figures/genre_level_comparison.png)
+![Top 10 genres by popularity, energy and danceability](../figures/genre-level_comparison.png)
 
 Genres that rank highly in one category do not necessarily rank highly in another. Kids has the highest danceability but relatively low popularity, and death-metal has the highest energy but a considerably lower popularity than the leading genres.
 
