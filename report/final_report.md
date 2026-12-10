@@ -10,6 +10,7 @@ We all agree on the following:
 | Shahroz Sabir | 20% |
 
 Signed by all members:
+
 Denim Yadav: Denim Yadav   Date signed: 12/09/2026
 
 Martin dun Jiu Chong: Martin dun Jiu Chong   Date signed: 12/09/2026
