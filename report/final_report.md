@@ -11,7 +11,9 @@ We all agree on the following:
 
 Signed by all members:
 Denim Yadav: Denim Yadav   Date signed: 12/09/2026
+
 Martin dun Jiu Chong: Martin dun Jiu Chong   Date signed: 12/09/2026
+
 Shahroz Sabir: Shahroz Sabir   Date signed: 12/09/2026
 
 **Summary of Completed Tasks**
@@ -81,7 +83,7 @@ Descriptive statistics and histograms showed diverse musical characteristics:
 - Speechiness and instrumentalness are heavily concentrated near zero, so most records are neither spoken-word nor purely instrumental.
 - Acousticness has a wide distribution, liveness is mostly low (suggesting studio recordings), valence is broadly distributed, and tempo is centered around 122 BPM.
 
-![Distributions of Spotify audio features](figures/audio_feature_distributions.png)
+![Distributions of Spotify audio features](../figures/audio_feature_distributions.png)
 
 ### 3.3 Correlation Analysis
 
@@ -94,7 +96,7 @@ Pearson correlations between numerical features showed these strongest relations
 
 Popularity showed only weak linear correlations with individual audio features, so no single feature explains popularity linearly. Popularity likely depends on factors beyond these features, and correlation indicates association, not causation.
 
-![Correlation heatmap of Spotify features](figures/correlation_heatmap.png)
+![Correlation heatmap of Spotify features](../figures/correlation_heatmap.png)
 
 ### 3.4 Genre-Level Analysis
 
@@ -106,7 +108,7 @@ Average popularity, energy and danceability were compared across the 114 genres,
 | Energy | death-metal (0.931) | grindcore (0.924) | metalcore (0.914) |
 | Danceability | kids (0.779) | chicago-house (0.766) | reggaeton (0.759) |
 
-![Top 10 genres by popularity, energy and danceability](figures/genre_level_comparison.png)
+![Top 10 genres by popularity, energy and danceability](../figures/genre_level_comparison.png)
 
 Genres that rank highly in one category do not necessarily rank highly in another. Kids has the highest danceability but relatively low popularity, and death-metal has the highest energy but a considerably lower popularity than the leading genres.
 
@@ -213,11 +215,6 @@ Limitations:
 - popularity is a single snapshot in time;
 - duplicate track IDs were removed only within each row group, so a few repeated tracks may remain;
 - association rules show co-occurrence, not causation.
-
-## 5. Clustering (Chapter 7)
-
-> [!NOTE]
-> **Placeholder:** the clustering section is to be added here by the team member responsible. Suggested length: about 1 to 1.5 pages.
 
 ## 5. Clustering (Chapter 7)
 
