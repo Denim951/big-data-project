@@ -28,7 +28,6 @@ The project uses multiple datasets to investigate different data mining tasks, i
 
 - `data/`: Dataset storage
 - `notebooks/`: Analysis notebooks and algorithm implementations
-- `src/`: Reusable Python source code
 - `figures/`: Generated visualizations
 - `results/`: Experiment outputs and results
 - `report/`: Final project report
