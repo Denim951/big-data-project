@@ -6,14 +6,14 @@ We all agree on the following:
 | Team member | Contribution |
 |---|---:|
 | Denim Yadav | 40% |
-| Martin dun Jiu Chong | 40% |
+| Martin Dun Jiu Chong | 40% |
 | Shahroz Sabir | 20% |
 
 Signed by all members:
 
 Denim Yadav: Denim Yadav   Date signed: 12/09/2026
 
-Martin dun Jiu Chong: Martin dun Jiu Chong   Date signed: 12/09/2026
+Martin Dun Jiu Chong: Martin Dun Jiu Chong   Date signed: 12/09/2026
 
 Shahroz Sabir: Shahroz Sabir   Date signed: 12/09/2026
 

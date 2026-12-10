@@ -38,9 +38,9 @@ The project uses multiple datasets to investigate different data mining tasks, i
 | File | Description |
 |---|---|
 | `notebooks/01_basic_python.ipynb` | Basic data manipulation, analysis, and visualization |
-| `notebooks/03_clustering.ipynb` | Clustering techniques and comparisons (Chapter 7) |
-| `notebooks/04_frequent_itemsets.py` | Custom k-pass Apriori implementation and association rule mining (Chapter 6) |
-| `notebooks/05_collaborative_filtering.py` | User-based collaborative filtering using Pearson correlation (Chapter 9) |
+| `notebooks/02_clustering.py` | Clustering techniques and comparisons (Chapter 7) |
+| `notebooks/03_frequent_itemsets.py` | Custom k-pass Apriori implementation and association rule mining (Chapter 6) |
+| `notebooks/04_collaborative_filtering.py` | User-based collaborative filtering using Pearson correlation (Chapter 9) |
 
 ## Setup Instructions
 
@@ -77,7 +77,7 @@ In VS Code, select `.venv` as your Python interpreter and notebook kernel.
 The project uses different datasets for different analyses.
 
 - **Basic Python Analysis:** Uses the Spotify dataset stored at `data/raw/dataset.csv`.
-- **Frequent Itemset Mining:** Uses a large Spotify audio-features dataset in Parquet format. The dataset is approximately 4.1 GB and is not stored in the Git repository.
+- **Frequent Itemset Mining:** Uses a large Spotify audio-features dataset in Parquet format. The dataset is approximately 4.3 GB and is not stored in the Git repository.
 - **Collaborative Filtering:** Uses the MovieLens ratings and movie metadata files (`ratings.csv` and `movies.csv`). These files are currently stored in the repository under data/raw.
 
 Large datasets are kept outside Git to avoid unnecessarily increasing repository size. Users must obtain the required datasets and place them in the expected locations before running the corresponding experiments.
